@@ -39,8 +39,7 @@ export const SIDEKICK_CONFIG = {
 // Blocks that are too dynamic to snapshot reliably and are skipped by generate-visual-tests.js.
 //   atomic-search:  Coveo Atomic web components loaded from Coveo's CDN; layout depends on
 //                   remote scripts and shadow-DOM hydration timing.
-//   browse-courses: renders up to 1000 cards (screenshots >50k px tall) with interactive
-//                   filters; slow and fragile, better covered by functional tests.
+// browse-courses: pre-shell REST block again for Dec 2 hold (EXLM-5958); too dynamic / no committed HAR.
 export const EXCLUDED_BLOCKS = ['atomic-search', 'browse-courses'];
 
 // Blocks that fetch live data from Coveo. Coveo's index changes over time, so screenshotting
@@ -50,6 +49,7 @@ export const COVEO_MOCKED_BLOCKS = [
   'curated-cards',
   'events-search',
   'featured-cards',
+  'perspectives-search',
   'tabbed-cards',
   'upcoming-event-v2',
 ];
@@ -84,6 +84,13 @@ export const DEFAULT_LOADING_SELECTORS = [
 
 // Extra block-specific loading indicators: { hidden: '<selector that must disappear>' }.
 export const BLOCK_SNAPSHOT_READY_SELECTORS = {};
+
+export const BLOCK_SNAPSHOT_MIN_CARD_COUNTS = {
+  'perspectives-search': 1,
+  'playlist-browse': 1,
+};
+
+export const BLOCK_SNAPSHOT_MAX_CARD_COUNTS = {};
 
 // Elements to make invisible inside the block iframe before the snapshot (e.g. floating widgets).
 export const BLOCK_SNAPSHOT_HIDE_SELECTORS = {};

@@ -18,13 +18,8 @@ main .events-search-container {
   position: relative;
 }
 
-main .events-search-wrapper {
-  max-width: none;
-}
-
 main .events-search {
-  border-top: 1px solid var(--footer-border-color);
-  border-bottom: 1px solid var(--footer-border-color);
+  --fs-results-margin: 16px 0 40px;
 }
 
 /* With no results the filter header and the mobile toggle are hidden (existing events behaviour) */
@@ -36,197 +31,45 @@ main .events-search.has-no-results .fs-mobile-filter-toggle {
   display: none;
 }
 
-/* Grid / list view switcher (rendered into the shared toolbar controls) */
-main .events-search .events-search-view-switcher {
-  display: none;
-}
-
 main .events-search .fs-toolbar-controls .browse-cards-view-switcher {
   display: flex;
   gap: var(--spectrum-spacing-100);
 }
 
-/* Card grid columns: <600 1, 600–899 2, 900–1023 3, 1024–1199 2, ≥1200 3 (grid view only; list stays 1). */
 main .events-search .events-search-results-body.browse-cards-block {
   min-height: auto;
 }
 
-main .events-search .events-search-results-grid {
-  display: grid;
-  gap: var(--spectrum-spacing-300);
-  grid-template-columns: 1fr;
-}
-
-main .events-search .events-search-results-body.list .events-search-results-grid {
-  grid-template-columns: 1fr;
-}
-
-main .events-search .events-search-results-grid > .events-search-card-item {
-  min-width: 0;
-}
-
-/* Browse card shimmer: same column rhythm as results grid (browse-filters-style card tiles) */
 main .events-search .events-search-results-body .browse-card-shimmer {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spectrum-spacing-300);
   margin: var(--spectrum-spacing-300) 0 0;
   height: fit-content;
-  position: relative;
-  z-index: 1;
-  width: 100%;
 }
 
-main .events-search .events-search-results-body .browse-card-shimmer .browse-card-shimmer-wrapper {
-  min-width: 0;
+main .events-search .events-search-results-grid:has(.event-card, .event-on-demand-event-card) {
+  margin-bottom: 84px;
 }
 
 main .events-search .events-search-results-grid.events-search-one-pg-result {
   margin-bottom: var(--spectrum-spacing-600);
 }
 
-/* Pagination */
-main .events-search .events-search-pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 36px;
-  margin-top: var(--spectrum-spacing-400);
-  margin-bottom: var(--spectrum-spacing-600);
-}
-
-main .events-search .events-search-pagination-text {
-  font-size: var(--spectrum-font-size-100);
-  line-height: var(--spectrum-line-height-xs);
-  color: var(--spectrum-gray-700);
-}
-
-main .events-search .events-search-pagination.events-search-pagination-hidden {
-  display: none;
-}
-
-main .events-search .events-search-pagination .nav-arrow {
-  position: relative;
-  background: transparent;
-  height: 36px;
-  width: 36px;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  cursor: pointer;
-}
-
-main .events-search .events-search-pagination .nav-arrow:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--link-color);
-  border-radius: var(--spectrum-spacing-75);
-}
-
-main .events-search .events-search-pagination .nav-arrow:focus:not(:focus-visible) {
-  outline: none;
-}
-
-main .events-search .events-search-pagination .nav-arrow::after {
-  position: absolute;
-  top: 50%;
-  display: flex;
-  width: 6px;
-  height: 6px;
-  border-width: 0 2px 2px 0;
-  border-style: solid;
-  transform-origin: 75% 75%;
-  transform: rotateZ(135deg);
-  transition: transform 0.1s ease;
-  content: '';
-  margin-top: -5px;
-  right: 16px;
-  color: var(--spectrum-gray-700);
-}
-
-main .events-search .events-search-pagination .nav-arrow.nav-arrow-hidden {
-  pointer-events: none;
-  touch-action: none;
-}
-
-main .events-search .events-search-pagination .nav-arrow.right-nav-arrow::after {
-  transform: rotateZ(315deg);
-}
-
-main .events-search .events-search-pagination .nav-arrow.nav-arrow-hidden::after {
-  color: var(--spectrum-gray-200);
-}
-
-main .events-search .events-search-pagination input.events-search-pg-input {
-  width: 49px;
-  height: 32px;
-  margin: 0 var(--spectrum-spacing-100);
-  border-radius: var(--spectrum-spacing-75);
-  border: 1px solid var(--spectrum-gray-200);
-  font-size: var(--spectrum-font-size-100);
-  line-height: var(--spectrum-line-height-xs);
-  color: var(--spectrum-gray-700);
-  font-family: var(--body-font-family);
-  text-align: center;
-}
-
-/* No results */
-main .events-search .events-search-no-results:not([hidden]) {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--spectrum-spacing-300);
-  background-color: var(--spectrum-gray-200);
-  padding: var(--spectrum-spacing-1000) var(--spectrum-spacing-300);
-  text-align: center;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0;
-  margin-top: var(--spectrum-spacing-300);
-}
-
-main .events-search .events-search-no-results-message {
-  color: var(--non-spectrum-grey);
-  font-size: var(--spectrum-font-size-200);
-  margin: 0;
-}
-
-main .events-search .events-search-no-results-clear {
-  color: var(--link-color);
-  font-size: var(--spectrum-font-size-200);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
 @media (min-width: 600px) {
-  main .events-search .events-search-results-body:not(.list) .events-search-results-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  main .events-search .events-search-results-body:not(.list) .browse-card-shimmer {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  main .events-search {
+    --fs-results-margin: 16px 0 56px;
   }
 }
 
 @media (min-width: 900px) {
+  main .events-search {
+    --fs-results-margin: 24px 0 80px;
+  }
+
   main .events-search .events-search-results-body .browse-card-shimmer {
     margin-top: var(--spectrum-spacing-400);
   }
 
-  main .events-search .events-search-results-body:not(.list) .events-search-results-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  main .events-search .events-search-results-body:not(.list) .browse-card-shimmer {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   main .events-search .events-search-results-body.list .events-search-results-grid {
-    grid-template-columns: 1fr;
-
-    /* One row was stretching to the 400px/450px grid min-height. */
-    min-height: 0;
     height: auto;
-    align-content: start;
   }
 
   main .events-search .events-search-results-body.list .events-search-results-grid > .events-search-card-item,
@@ -271,29 +114,5 @@ main .events-search .events-search-no-results-clear {
     transform: none;
     object-fit: contain;
     object-position: center;
-  }
-
-  main .events-search .events-search-view-switcher {
-    display: flex;
-  }
-}
-
-@media (min-width: 1024px) {
-  main .events-search .events-search-results-body:not(.list) .events-search-results-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  main .events-search .events-search-results-body:not(.list) .browse-card-shimmer {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1200px) {
-  main .events-search .events-search-results-body:not(.list) .events-search-results-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  main .events-search .events-search-results-body:not(.list) .browse-card-shimmer {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
